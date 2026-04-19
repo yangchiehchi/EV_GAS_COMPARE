@@ -1,0 +1,42 @@
+# Repository Guidelines
+
+## Project Structure & Module Organization
+
+This repository contains a small Bash-based EV charging versus gas cost calculator.
+
+- `ev_gas_compare.sh` is the interactive CLI application.
+- `ev_gas_defaults.conf` stores startup defaults, including gas price, fuel economy, battery size, EV range, charger speed, and billing mode.
+- `ev_gas_configs/` is created at runtime for saved user configurations. Saved files use the same `key=value` format as the defaults file.
+- `AGENTS.md` documents contributor and agent expectations.
+
+Keep the project flat unless the script grows enough to justify splitting helpers or tests into separate directories.
+
+## Build, Test, and Development Commands
+
+- `./ev_gas_compare.sh` runs the interactive calculator.
+- `bash -n ev_gas_compare.sh` checks Bash syntax without executing the script.
+- `printf 'q\n' | bash ./ev_gas_compare.sh` smoke-tests startup and immediate quit behavior.
+- `printf '6\n1\n\n\n\n\nq\n' | bash ./ev_gas_compare.sh` smoke-tests the gas price sensitivity table.
+- `shellcheck ev_gas_compare.sh` should be run when ShellCheck is installed.
+
+There is no build step and no package manager requirement.
+
+## Coding Style & Naming Conventions
+
+Use Bash with two-space indentation inside functions and control blocks. Quote variable expansions unless intentionally using word splitting. Keep numeric calculations in `awk`, since Bash does not handle decimals safely. Use lowercase snake_case for variables and functions, for example `load_config_file` and `charge_rate_kwh`.
+
+Config files should stay simple: one `key=value` pair per line, optional comments beginning with `#`, and no shell code execution.
+
+## Testing Guidelines
+
+There is no formal test framework. For every behavior change, run `bash -n` and at least one non-interactive smoke test using `printf` input. Test menu paths that were touched, especially save/load, preset loading, defaults reset, and sensitivity tables. Use `EV_GAS_CONFIG_DIR=/tmp/...` when testing saved configurations so local user profiles are not overwritten.
+
+## Commit & Pull Request Guidelines
+
+This directory is not currently a Git repository, so no existing history conventions are available. Use short imperative commit messages if Git is initialized later, such as `Add saved configuration support`.
+
+Pull requests should summarize the user-visible change, list manual test commands and results, and mention any changes to config file fields or menu numbering.
+
+## Agent-Specific Instructions
+
+Do not overwrite user-created saved configs in `ev_gas_configs/` unless explicitly asked. Keep changes focused on the calculator and its config format, and preserve existing defaults unless the user requests new defaults.

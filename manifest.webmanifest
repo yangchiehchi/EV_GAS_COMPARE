@@ -1,0 +1,25 @@
+{
+  "name": "EV vs Gas Calculator",
+  "short_name": "EV vs Gas",
+  "description": "Compare EV charging cost with gas cost.",
+  "start_url": "./",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f4f6f7",
+  "theme_color": "#0f6b53",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
